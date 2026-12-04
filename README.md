@@ -48,10 +48,12 @@ Removes the gravityObject/gravityClass
 
 ## gravityObject:setGravity(gravity)
 Sets the gravity strength
+
 -``gravity:`` integer
 
 ## gravityAPI:isRegistered(obj)
 Checks if the given object is registered/has a data class
+
 -``obj:`` ModelPart
 
 ## gravityObject:asActive()
