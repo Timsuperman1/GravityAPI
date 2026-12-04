@@ -11,7 +11,7 @@
 
 ## Doccumentation
 
-   ## registerObj(obj)
+   ## gravityAPI:registerObj(obj)
    
-   Creates a new GravityClass/GravityObject
+   -Creates a new GravityClass/GravityObject
       -``obj:`` ModelPart to give gravity to
