@@ -41,3 +41,22 @@ Sets the bounce mult for the object
 # gravityObject:onHit(func)
 -``func:`` Function that get's called when the object bounces and hit it's desired velocity
 - ``self:`` gravityObject | ``velocity:`` Velocity when function was called
+
+
+# gravityObject:remove()
+Removes the gravityObject/gravityClass
+
+# gravityObject:setGravity(gravity)
+Sets the gravity strength
+-``gravity:`` integer
+
+# gravityAPI:isRegistered(obj)
+Checks if the given object is registered/has a data class
+Returns GravityObject
+-``obj:`` ModelPart
+
+# gravityObject:asActive()
+Checks if the object is currently active
+
+# gravityObject:getVelocity()
+Gets the current Velocity of the object
