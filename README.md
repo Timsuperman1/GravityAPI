@@ -11,20 +11,33 @@
 
 ## Documentation
 
-## gravityAPI:registerObj(obj)
+# gravityAPI:registerObj(obj)
 Creates a new gravityClass/gravityObject
 
 - ``obj:`` |  ModelPart to apply gravity to
 
-# gravityObject:setPos(pos)
+# gravityObject:setPos(...)
 Sets the position 
 > [!NOTE]
 > obj:setPos() doesn't work cuz of the variables.
 
-- ``pos:`` | int | int,int,int | Vector3
+- ``...:`` | int | int,int,int | Vector3
 
-# gravityObject:setVelocity(newVelocity)
+# gravityObject:setVelocity(...)
 Sets the velocity
 
--``newVelocity:`` int | int,int,int | Vector3
+-``...:`` int | int,int,int | Vector3
 
+# gravityObject:setActive(bool)
+Sets if the object should be active or not
+
+-``bool:`` boolean
+
+# gravityObject:setBounce(bounce)
+Sets the bounce mult for the object
+
+-``bounce:`` integer
+
+# gravityObject:onHit(func)
+-``func:`` Function that get's called when the object bounces and hit it's desired velocity
+-- ``self:`` gravityObject | ``velocity:`` Velocity when function was called
