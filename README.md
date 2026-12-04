@@ -9,8 +9,7 @@
    local gravityAPI = require("GravityAPI.lua")
    ```
 
-## Doccumentation
+### Documentation
 
-   ## gravityAPI:registerObj(obj)
-   
-   # Creates a new GravityClass/GravityObject
+## gravityAPI:registerObj(obj)
+Creates a new gravityClass/gravityObject
