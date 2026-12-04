@@ -49,12 +49,12 @@ Removes the gravityObject/gravityClass
 ## gravityObject:setGravity(gravity)
 Sets the gravity strength
 
-- ``...:`` | int | int,int,int | Vector3
+- ``gravity:`` int
 
 ## gravityAPI:isRegistered(obj)
 Checks if the given object is registered/has a data class
 
-- ``...:`` | int | int,int,int | Vector3
+- ``obj:`` Modelpart
 
 ## gravityObject:asActive()
 Checks if the object is currently active
