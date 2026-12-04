@@ -52,7 +52,6 @@ Sets the gravity strength
 
 # gravityAPI:isRegistered(obj)
 Checks if the given object is registered/has a data class
-Returns GravityObject
 -``obj:`` ModelPart
 
 # gravityObject:asActive()
