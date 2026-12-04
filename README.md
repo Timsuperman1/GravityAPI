@@ -11,7 +11,7 @@
 
 ## Doccumentation
 
-# registerObj(obj)
-
-Creates a new GravityClass/GravityObject
-   -``obj:`` ModelPart to give gravity to
+   # registerObj(obj)
+   
+   Creates a new GravityClass/GravityObject
+      -``obj:`` ModelPart to give gravity to
