@@ -12,7 +12,6 @@
 ## Doccumentation
 
 ---
-function: 'registerObj'
-params: `(obj)`
-return: `GravityObject`
+agent: 'agent'
+description: 'Create a comprehensive README.md file for the project'
 ---
