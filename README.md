@@ -14,4 +14,4 @@
 ## gravityAPI:registerObj(obj)
 Creates a new gravityClass/gravityObject
 
-- Hello
+- ``obj`` |  ModelPart to apply gravity to
