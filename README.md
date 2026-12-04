@@ -19,4 +19,6 @@ Creates a new gravityClass/gravityObject
 ## gravityObject:setPos(pos)
 Sets the position of the gravityObject 
 > [!NOTE]
-> Useful information that users should know, even when skimming content.
+> obj:setPos() doesn't work cuz of the variables.
+
+- ``pos:`` | int | int,int,int | Vector3
