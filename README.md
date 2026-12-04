@@ -61,3 +61,17 @@ Checks if the object is currently active
 
 ## gravityObject:getVelocity()
 Gets the current Velocity of the object
+
+# Example
+
+```lua
+local gravityAPI = require("GravityAPI")
+
+events.entity_init:register(function()
+gravityAPI:registerObj(models.model.WorldTestPart)
+:setBounce(0.5)
+:onHit(function(self) sounds["entity.player.hurt"]:setPos(self.pos):play() end)
+:setPos(player:getPos() + vec(0,player:getEyeHeight(),0))
+:setVelocity(player:getLookDir())
+end,"GravityAPI_Showcase)
+```
