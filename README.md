@@ -40,4 +40,4 @@ Sets the bounce mult for the object
 
 # gravityObject:onHit(func)
 -``func:`` Function that get's called when the object bounces and hit it's desired velocity
--- ``self:`` gravityObject | ``velocity:`` Velocity when function was called
+- ``self:`` gravityObject | ``velocity:`` Velocity when function was called
