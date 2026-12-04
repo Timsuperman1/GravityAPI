@@ -1,8 +1,3 @@
----
-agent: 'agent'
-description: 'Create a comprehensive README.md file for the project'
----
-
 ### GravityAPI **v1.0.0**
 
 ## Installation
@@ -15,3 +10,7 @@ description: 'Create a comprehensive README.md file for the project'
    ```
 
 ## Doccumentation
+
+# registerObj(obj)
+Creates a new GravityClass/GravityObject
+--``obj:`` ModelPart to give gravity to
