@@ -1,4 +1,4 @@
-### GravityAPI **v1.0.0**
+# GravityAPI **v1.0.0**
 
 ## Installation
 
@@ -9,21 +9,21 @@
    local gravityAPI = require("GravityAPI.lua")
    ```
 
-### Documentation
+## Documentation
 
 ## gravityAPI:registerObj(obj)
 Creates a new gravityClass/gravityObject
 
 - ``obj:`` |  ModelPart to apply gravity to
 
-## gravityObject:setPos(pos)
+# gravityObject:setPos(pos)
 Sets the position 
 > [!NOTE]
 > obj:setPos() doesn't work cuz of the variables.
 
 - ``pos:`` | int | int,int,int | Vector3
 
-## gravityObject:setVelocity(newVelocity)
+# gravityObject:setVelocity(newVelocity)
 Sets the velocity
 
 -``newVelocity:`` int | int,int,int | Vector3
