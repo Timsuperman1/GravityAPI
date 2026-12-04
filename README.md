@@ -13,4 +13,4 @@
 
    ## gravityAPI:registerObj(obj)
    
-   Creates a new GravityClass/GravityObject
+   # Creates a new GravityClass/GravityObject
