@@ -8,10 +8,6 @@
 ---@field _pos Vector3
 ---@field hitFunc fun(self:gravityAPI.object, Velocity:Vector3)
 
-
----@param gravityAPI.anyArg Hello123
-
-
 ---@class gravityAPI
 local gravityAPI = {}
 gravityAPI.__index = gravityAPI
