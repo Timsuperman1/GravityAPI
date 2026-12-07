@@ -1,4 +1,4 @@
----@class gravityAPI.object
+---@class gravityAPI.object : gravityAPI
 ---@field obj ModelPart
 ---@field active boolean
 ---@field gravity integer
@@ -8,9 +8,11 @@
 ---@field _pos Vector3
 ---@field hitFunc fun(self:gravityAPI.object, Velocity:Vector3)
 
+
 ---@class gravityAPI
 local gravityAPI = {}
 gravityAPI.__index = gravityAPI
+---@type table<string,gravityAPI.object>
 local AppliedGravity = {}
 
 --- Applies gravity to given part (returns self for chaining)
@@ -34,7 +36,6 @@ end
 
 ---@param ... number|Vector3
 ---@return Vector3
----@overload fun(nil: number): Vector3
 ---@overload fun(x : number, y:number, z:number):Vector3
 ---@overload fun(v: Vector3):Vector3
 local function parseArgs(...)
@@ -74,7 +75,7 @@ function gravityAPI:setActive(bool)
 end
 
 --- Sets the bounce strength/mult for the object
----@param b? integer (default 20)
+---@param b? integer (default 0.7)
 ---@return gravityAPI.object
 function gravityAPI:setBounce(b)
     b = b or 0.7
@@ -122,7 +123,7 @@ function gravityAPI:getVelocity()
     return self.Velocity
 end
 
----@type table<string, fun(v: Velocity, b: number): Velocity>
+---@type table<string, fun(v: Vector3, b: number): Vector3>
 local Sides = {
     up = function(v,b) v.y = -v.y  * b return v end,
     down = function(v,b) v.y = -v.y  * b return v end,
