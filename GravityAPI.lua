@@ -1,25 +1,25 @@
--- ❀ >---- ==[GravityAPI]== ----<❀ --
---- @class GravityObject
---- @field obj Modelpart
---- @field active boolean
---- @field gravity number
---- @field bounce number
---- @field Velocity Vector3
---- @field pos Vector3
---- @field _pos Vector3
---- @field hitFunc fun(self:GravityObject,Vel:Velocity)
+---@class gravityAPI.object
+---@field obj ModelPart
+---@field active boolean
+---@field gravity integer
+---@field bounce integer
+---@field Velocity Vector3
+---@field pos Vector3
+---@field _pos Vector3
+---@field hitFunc fun(self:gravityAPI.object, Velocity:Vector3)
 
+
+---@param gravityAPI.anyArg Hello123
+
+
+---@class gravityAPI
 local gravityAPI = {}
 gravityAPI.__index = gravityAPI
----@type table<string, GravityObject>
 local AppliedGravity = {}
 
-
--- ❀ >---- ==[Functions]== ----<❀ --
-
---- Registers an gravity object
---- @param obj ModelPart
---- @return GravityObject
+--- Applies gravity to given part (returns self for chaining)
+---@param obj ModelPart
+---@return gravityAPI.object
 function gravityAPI:registerObj(obj)
     obj:setParentType("WORLD")
     local Obj = setmetatable({
@@ -36,9 +36,22 @@ function gravityAPI:registerObj(obj)
     return Obj
 end
 
---- Sets the true position, Accepts a vector, a single number, or x,y,z
 ---@param ... number|Vector3
----@return GravityObject
+---@return Vector3
+---@overload fun(nil: number): Vector3
+---@overload fun(x : number, y:number, z:number):Vector3
+---@overload fun(v: Vector3):Vector3
+local function parseArgs(...)
+    local Parsed = type(...):find("Vector") and ... or select("#",...) == 1 and vec(...,...,...) or vec(...)
+    return Parsed
+end
+
+---Sets the position of the object (If an object is registered you can't use normal setPos)
+---@param ... number|Vector3
+---@return gravityAPI.object
+---@overload fun(self: gravityAPI.object, all: number): gravityAPI.object
+---@overload fun(self: gravityAPI.object, x:number, y:number, z:number): gravityAPI.object
+---@overload fun(self: gravityAPI.object, v: Vector3): gravityAPI.object
 function gravityAPI:setPos(...)
     local newPos = parseArgs(...)
     self.pos = newPos
@@ -46,71 +59,74 @@ function gravityAPI:setPos(...)
     return self
 end
 
---- Sets the velocity, Accepts a vector, a single number, or x,y,z
---- @param ... number|Vector3
---- @return GravityObject
+--- Sets the velocity of the object
+---@param ... number|Vector3
+---@return gravityAPI.object
+---@overload fun(self: gravityAPI.object, all: number): gravityAPI.object
+---@overload fun(self: gravityAPI.object, x:number, y:number, z:number): gravityAPI.object
+---@overload fun(self: gravityAPI.object, v: Vector3): gravityAPI.object
 function gravityAPI:setVelocity(...)
     self.Velocity = parseArgs(...)
     return self
 end
 
---- Enabled or disables gravity for this obj.
---- @param bool boolean
---- @return GravityObject
+---@param bool boolean
+---@return gravityAPI.object
 function gravityAPI:setActive(bool)
     self.active = bool
     return self
 end
 
---- Sets the bounce factor for this obj. Defaults to 0.7.
---- @param b? number
---- @return GravityObject
+--- Sets the bounce strength/mult for the object
+---@param b? integer (default 20)
+---@return gravityAPI.object
 function gravityAPI:setBounce(b)
     b = b or 0.7
     self.bounce = b
     return self
 end
 
---- Sets a function that is called when the obj bounces/hits smth.
---- @param func fun(self: GravityObj, Velocity: Vector3)
---- @return GravityObject
+---This runs whenever the object hits a wall/object
+---@param func fun(self: gravityAPI.object, Velocity: Vector3)
+---@return gravityAPI.object
 function gravityAPI:onHit(func)
     self.hitFunc = func
     return self
 end
 
---- Removes/Unregisters the object.
+--- Removes the given gravity object
 function gravityAPI:remove()
     AppliedGravity[self.obj:getName()] = nil
     setmetatable(self,nil)
 end
 
---- sets the gravity strength.
---- @param gravity number
---- @return GravityObject
+---Sets the gravity strength
+---@param gravity integer
 function gravityAPI:setGravity(gravity)
     self.gravity = gravity
     return self
 end
 
+---Checks if the object is registered
 ---@param obj ModelPart
----@return GravityObject?
+---@return gravityAPI.object?
 function gravityAPI:isRegistered(obj)
     return AppliedGravity[obj:getName()]
 end
 
+---If the object is active
 ---@return boolean
 function gravityAPI:isActive()
     return self.active
 end
 
+---Returns the current Velocity of the object
 ---@return Vector3
 function gravityAPI:getVelocity()
     return self.Velocity
 end
 
--- ❀ >---- ==[Beginning of code]== ----<❀ --
-
+---@type table<string, fun(v: Velocity, b: number): Velocity>
 local Sides = {
     up = function(v,b) v.y = -v.y  * b return v end,
     down = function(v,b) v.y = -v.y  * b return v end,
@@ -120,6 +136,9 @@ local Sides = {
     west = function(v,b) v.x = -v.x  * b return v end,
 }
 
+---Checks if the object is colliding with a block
+---@param pos Vector3
+---@return boolean|nil
 local function isColliding(pos)
     local flooredpos = pos:floor()
     local block = world.getBlockState(flooredpos)
@@ -133,8 +152,7 @@ local function isColliding(pos)
     end
 end
 
--- ❀ >---- ==[GravityAPI:Tick]== ----<❀ --
-function gravityAPI.tick()
+function events.tick()
     for i,self in pairs(AppliedGravity) do
         if self.active then
             self._pos = self.pos
@@ -167,15 +185,11 @@ function gravityAPI.tick()
     end
 end
 
--- ❀ >---- ==[GravityAPI:Render]== ----<❀ --
-function gravityAPI.render(dt)
+function events.render(dt)
     if dt == 1 then return end
     for i,self in pairs(AppliedGravity) do
         self.obj:setPos(math.lerp(self._pos,self.pos,dt)*16)
     end
 end
-
-events.tick:register(gravityAPI.tick)
-events.render:register(gravityAPI.render)
 
 return gravityAPI
